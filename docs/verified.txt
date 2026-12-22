@@ -1,0 +1,47 @@
+Local verification on 2026-12-22 UTC, macOS 27.2.1 arm64
+Lean 4.36.0 and Mathlib v4.36.0
+
+./scripts/compare.sh    exit 0
+WARNING: Sandbox disabled, this run is not trustworthy.
+Lake's internal sandbox was disabled on macOS. The script used sandbox-exec.
+con-ron: accepted 59877 declarations (--verified)
+con-ron kernel accepts the solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Elapsed 1542.93 seconds, maximum RSS 5843189760 bytes
+
+./scripts/verify.sh     exit 0
+One build pass, at most 2 workers, one Lean thread each
+Building 589 modules, longest chain 245.
+Challenge.lean:154:8: warning: declaration uses `sorry`
+Challenge.lean:262:8: warning: declaration uses `sorry`
+Challenge.lean:264:8: warning: declaration uses `sorry`
+Challenge.lean:266:8: warning: declaration uses `sorry`
+'Toth.no_infinite_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toth.ioffe_toth_eq10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toth.vanishing_long_cycle_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toth.model_faithfulness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 144 public and 9 restated theorems.
+Checked module inventory for all 588 solution modules.
+Solution checked all 13732 kernel declarations, including 9789 theorems and 3144 definitions.
+Challenge model checked all 57 kernel declarations, including 9 theorems and 48 definitions.
+4 independent statement placeholders, outside the solution.
+The two copies of the complete model and goals match.
+comparator.json declarations and dependencies match for 4 targets
+All local Lean checks passed in 997.4 seconds.
+Elapsed 997.92 seconds, maximum RSS 4503257088 bytes
+
+Source identity by SHA-256
+589 core Lean files (inherited-sha256); 591 Lean files total (87,995 physical lines).
+The first 6,963 bytes of Challenge.lean match the core plane-model specification verbatim.
+
+Repository: 606 files, 3569474 bytes
+Lean files: 591
+Verification inputs: 604
+inherited-sha256   30d0a2340df7651638738dbb81555cf9308db1af80f71bcb602b6765cfdb41a1
+lean-sha256        ff484e0286a0c927cff6af5775ae5de8ef8179f845993fed860d234ff531970e
+inputs-sha256      94e7f2e8d6039c18c2712b9bf534aff98500ab546cb149158fd720e7d20093fb
+repository-sha256  2b8c1c28fff337e13be3bee6517c62aaa09c29b25b916d166541cbe79764f816
+
+To avoid a circular hash, repository-sha256 substitutes zeros for its own 64 hex digits in both reports.
+Run python3 -B scripts/check.py --manifest to reproduce these checksums.

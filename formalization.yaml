@@ -1,0 +1,155 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Absence of Infinite and Macroscopic Cycles in Random Interchange on the Square Lattice",
+    "description": "We prove that at every fixed positive time, the random interchange process (random stirring) on the two-dimensional square lattice ℤ² with independent rate-one Poisson clocks on nearest-neighbor edges and unit cycle weight has only finite cycles almost surely. The infinite-volume permutation is constructed via almost-sure local stabilization along all integer torus side lengths, with finite-torus cycle-length tails converging to their infinite-volume limits at every fixed cutoff. Assuming a positive density of infinite cycles, annular path closing shows that the reciprocals of the dyadic strip-crossing conductances are summable, whereas bounds on geometrically stopped orbit displacements and on independently marked cycle arcs force the same conductances to grow at most linearly in the dyadic scale index, yielding a contradiction. On finite square tori of arbitrary diverging side length, it follows that for every fixed nonnegative time the fraction of vertices in cycles exceeding any diverging cutoff vanishes in mean and in probability. In particular, the largest cycle fraction (and hence every fixed ranked cycle fraction) converges to zero in probability, establishing the two-dimensional identity-start case of Conjecture 1(i) of Ioffe and Tóth. The main theorems and the model construction are formally verified in Lean 4.",
+    "authors": [
+      {
+        "name": "Kou Misaki",
+        "github": "takkyu2",
+        "orcid": "0009-0002-7439-7066"
+      }
+    ],
+    "responsible_maintainers": [
+      "Kou Misaki"
+    ],
+    "license": "Apache-2.0"
+  },
+  "repository": {
+    "role": "substantive-development"
+  },
+  "sources": [
+    {
+      "title": "Absence of Infinite and Macroscopic Cycles in Random Interchange on the Square Lattice",
+      "authors": [
+        {
+          "name": "Kou Misaki",
+          "github": "takkyu2",
+          "orcid": "0009-0002-7439-7066"
+        }
+      ],
+      "type": "original-proof",
+      "relationship": "other",
+      "note": "Original proof of the absence of infinite cycles in two-dimensional random interchange and the resulting torus cycle-fraction limits. The infinite-volume plane permutation is constructed via local stabilization; assuming a positive probability of an infinite cycle at the origin leads to a contradiction between reciprocal summability of dyadic strip-crossing conductances (from annular path closing) and an upper bound linear in the dyadic index (from geometrically stopped displacements and marked arcs). Translation invariance then identifies the expected long-cycle fraction on finite tori with the cycle-length tail at the origin, yielding the moving-cutoff and ranked-cycle theorems."
+    },
+    {
+      "title": "Improved lower bound on the thermodynamic pressure of the spin 1/2 Heisenberg ferromagnet",
+      "authors": [
+        "Bálint Tóth"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1007/BF00739568",
+      "location": "Letters in Mathematical Physics 28 (1993), 75–84",
+      "note": "Historical context for the random-stirring representation of the spin-1/2 Heisenberg ferromagnet. No theorem from the paper is assumed."
+    },
+    {
+      "title": "Split-and-Merge in Stationary Random Stirring on Lattice Torus",
+      "authors": [
+        "Dmitry Ioffe",
+        "Bálint Tóth"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://arxiv.org/abs/1909.06188",
+      "location": "2019 preprint, Section 1.6, Conjecture 1(i), equation (10)",
+      "note": "Formulates Conjecture 1(i), equation (10), for the ranked cycle fractions of random stirring started from the identity permutation. This formalization proves the two-dimensional case from the infinite-volume plane theorem via a moving-cutoff bound; no theorem from the paper is assumed."
+    }
+  ],
+  "related_formalizations": [],
+  "classification": {
+    "arxiv": [
+      "math.PR",
+      "math-ph"
+    ],
+    "msc2020": [
+      "60K35",
+      "82B20"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "framework": "OpenAI Codex",
+        "tool_setup": "OpenAI Codex with Lean 4.36.0 and Mathlib v4.36.0. The agent designed and implemented the formal proofs and verification scripts.",
+        "prompting_notes": "The author supplied the mathematical problem, target statements, analytical proof ingredients, and verification constraints (zero sorryAx in proofs, standard three axioms only, and two-kernel comparison via Lean and con-ron)."
+      }
+    ]
+  },
+  "status": {
+    "scope": "All four target theorems (in Solution.lean and Toth/Publication.lean) and their proof dependencies are complete, with no proof importing Challenge.lean. The four independent theorem statements in Challenge.lean contain one intentional sorry placeholder each; these four placeholders are excluded from the proof sorry counts.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "main_results": [
+      {
+        "declaration": "Toth.no_infinite_cycles",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Toth.ioffe_toth_eq10",
+        "file": "Toth/Publication.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Toth.vanishing_long_cycle_mass",
+        "file": "Toth/Publication.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Toth.model_faithfulness",
+        "file": "Toth/Publication.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      }
+    ]
+  },
+  "fidelity": {
+    "divergences": "For each fixed s > 0, the torus side length L + 3 ranges over all integers ≥ 3; the infinite-volume limit at each fixed cutoff precedes the cutoff limit in the plane, and the time subdivision depends only on s. The moving-cutoff bound follows by monotonicity, and equation (10) holds for every fixed s ≥ 0 and every fixed rank i ≥ 1 (counting repeated cycle lengths with multiplicity and setting p_i = 0 when i exceeds the number of cycles). On ℤ², the full-measure event on which all cycles are finite may depend on s; the formalization makes no claim of a single probability-one event holding simultaneously for all s > 0, provides no exponential cycle-length tail bound, and does not treat weighted loop models."
+  },
+  "review": {
+    "status": "self-assessed",
+    "notes": "Verified locally on macOS via scripts/verify.sh (a single clean two-worker build with full declaration and axiom audits) and scripts/compare.sh (Lake Comparator with both the Lean default kernel and con-ron --jobs=2 --verified), with both kernels accepting all four comparison targets. These checks are self-assessed and do not constitute independent peer review."
+  },
+  "alignment": {
+    "targets": [
+      "Toth.no_infinite_cycles",
+      "Toth.ioffe_toth_eq10",
+      "Toth.vanishing_long_cycle_mass",
+      "Toth.model_faithfulness"
+    ]
+  }
+}

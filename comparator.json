@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Toth.Publication",
+  "theorem_names": [
+    "Toth.no_infinite_cycles",
+    "Toth.ioffe_toth_eq10",
+    "Toth.vanishing_long_cycle_mass",
+    "Toth.model_faithfulness"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
